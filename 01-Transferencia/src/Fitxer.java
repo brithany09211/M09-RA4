@@ -1,4 +1,5 @@
 import java.io.*;
+import java.nio.file.Files;
 
 public class Fitxer {
     private String nom;
@@ -11,14 +12,11 @@ public class Fitxer {
     public byte[] getContingut() throws IOException {
         File fitxer = new File(nom);
         
-        if (!fitxer.exists() || !fitxer.isFile()) {
+        if (!fitxer.exists()) {
             throw new FileNotFoundException("Fitxer no trobat: " + nom);
         }
         
-        FileInputStream fis = new FileInputStream(fitxer);
-        contingut = fis.readAllBytes();
-        fis.close();
-        
+        this.contingut = Files.readAllBytes(fitxer.toPath());
         return contingut;
     }
     
